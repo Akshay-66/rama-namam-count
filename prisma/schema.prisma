@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Devotee {
+  id         String     @id @default(uuid())
+  nameEn     String     // English Name
+  nameTa     String     // Tamil Name
+  totalCount Int        @default(0)
+  logs       ChantLog[]
+  createdAt  DateTime   @default(now())
+}
+
+model ChantLog {
+  id         String   @id @default(uuid())
+  countAdded Int
+  timestamp  DateTime @default(now())
+  devoteeId  String
+  devotee    Devotee  @relation(fields: [devoteeId], references: [id])
+}
+
+model GlobalMetrics {
+  id          String   @id @default("global")
+  targetCount Int      @default(10000000) // Example target
+  totalCount  Int      @default(0)
+}
